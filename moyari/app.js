@@ -29,10 +29,10 @@ function home(){
 /* ---------- التدريب الفردي ---------- */
 function solo(){
  var L=list();
- app.innerHTML='<button class="back" id="bk">→ الرئيسية</button><div class="mtabs"><button class="mtab'+(SEC==='math'?' on':'')+'" data-s="math">➕ الرياضيات</button><button class="mtab'+(SEC==='sci'?' on':'')+'" data-s="sci">🔬 العلوم</button></div><div class="qgrid" id="qg"></div><div id="qv"></div>';
+ app.innerHTML='<button class="back" id="bk">→ الرئيسية</button><div class="mtabs"><button class="mtab'+(SEC==='math'?' on':'')+'" data-s="math">➕ الرياضيات</button><button class="mtab'+(SEC==='sci'?' on':'')+'" data-s="sci">🔬 العلوم</button></div><div id="mt" class="mtn"></div><div class="qgrid" id="qg"></div><div id="qv"></div>';
  $('#bk').onclick=home;document.querySelectorAll('.mtab').forEach(function(b){b.onclick=function(){SEC=b.dataset.s;IDX=0;solo()}});
- grid();show()}
-function grid(){var h='';list().forEach(function(q,i){var s=ST[q.id],c=s?(s.first?'ok':'re'):'';h+='<button class="'+(i===IDX?'cur ':'')+c+'" data-i="'+i+'">'+ar(i+1)+'</button>'});$('#qg').innerHTML=h;
+ mountain();grid();show()}
+function grid(){var h='';list().forEach(function(q,i){var s=ST[q.id],c=s?(s.solved&&s.first?'ok':'re'):'';h+='<button class="'+(i===IDX?'cur ':'')+c+'" data-i="'+i+'">'+ar(i+1)+'</button>'});$('#qg').innerHTML=h;
  document.querySelectorAll('#qg button').forEach(function(b){b.onclick=function(){IDX=+b.dataset.i;grid();show()}})}
 function show(){
  var L=list(),q=L[IDX],tried={};
@@ -48,12 +48,12 @@ function show(){
  document.querySelectorAll('.mopt').forEach(function(b){b.onclick=function(){
   if(done)return;var i=+b.dataset.i;
   if(i===q.a){var first=!Object.keys(tried).length;done=true;b.classList.add('good');document.querySelectorAll('.mopt').forEach(function(x){if(x!==b)x.classList.add('dim')});
-   ST[q.id]={first:ST[q.id]&&ST[q.id].first===false?false:first};save();grid();
+   ST[q.id]={first:ST[q.id]&&ST[q.id].first===false?false:first,solved:true};save();grid();climb();voiceRight(q,first);
    if(window.FX){if(first)FX.correct(1);else FX.ding()}
    $('#fb').innerHTML='<div class="mfb right"><h4>'+(first?praise():'أحسنتِ! أعدتِها بنفسكِ 🌷')+'</h4>'+
     '<div><span class="lbl">لماذا هذا هو الصحيح؟</span> '+fmt(q.why)+'</div>'+(q.real?'<div class="real"><span class="lbl">🌍 في حياتكِ:</span> '+fmt(q.real)+'</div>':'')+(q.fun?'<div class="fun"><span class="lbl">💭 هل تعلمين؟</span> '+fmt(q.fun)+'</div>':'')+'</div>';
    if(q.lab)LAB[q.lab.t]&&LAB[q.lab.t]($('#lab'),q.lab)}
-  else{tried[i]=1;b.classList.add('bad','dim');ST[q.id]={first:false};save();grid();if(window.FX)FX.oops();
+  else{tried[i]=1;b.classList.add('bad','dim');ST[q.id]={first:false,solved:!!(ST[q.id]&&ST[q.id].solved)};save();grid();if(window.FX)FX.oops();voiceWrong(q);
    $('#fb').innerHTML='<div class="mfb wrong"><h4>اخترتِ: <bdi>'+opt(q.o[i]).replace(/<img[^>]*>/,'(الشكل '+LET[i]+')')+'</bdi></h4>'+
     '<div>'+fmt(q.w[i])+'</div><div class="ask"><span class="lbl">🤔 اسألي نفسكِ:</span> '+fmt(q.ask)+'</div>'+
     '<div><span class="lbl">✅ الصحيح:</span> '+LET[q.a]+') '+opt(q.o[q.a]).replace(/<img[^>]*>/,'(الشكل '+LET[q.a]+')')+'</div><div><span class="lbl">ليش؟</span> '+fmt(q.why)+'</div>'+
@@ -61,6 +61,35 @@ function show(){
    if(q.lab&&LAB[q.lab.t])LAB[q.lab.t]($('#lab'),q.lab)}
   window.scrollTo&&setTimeout(function(){var f=$('#fb');f&&f.scrollIntoView&&f.scrollIntoView({behavior:'smooth',block:'nearest'})},50)}});
 }
+
+
+/* ---------- جبل الصوف: الفراشة تتسلّق مع كل حل ---------- */
+var PATH=[[74,84],[60,82],[45,82],[30,81],[25,74],[32,68],[48,65],[63,64],[68,58],[62,52],[48,52],[38,48],[37,42],[45,39],[55,37],[60,33],[57,26],[52,22],[50,19],[50,12]];
+function pt(f){var n=PATH.length-1,t=Math.max(0,Math.min(1,f))*n,i=Math.min(n-1,Math.floor(t)),r=t-i;return[PATH[i][0]+(PATH[i+1][0]-PATH[i][0])*r,PATH[i][1]+(PATH[i+1][1]-PATH[i][1])*r]}
+function solvedCount(){return list().filter(function(q){return ST[q.id]&&ST[q.id].solved}).length}
+function mountain(){var el=$('#mt');if(!el)return;var n=list().length;
+ el.innerHTML='<img class="mt-bg" src="img/w_mountain.webp" alt=""><img class="mt-fly" id="fly" src="../timss/img/butterfly.webp" alt=""><img class="mt-yarn" id="yarn" src="img/w_yarn.webp" alt=""><div class="mt-cnt" id="mcnt"></div>';
+ place(true)}
+function place(first){var el=$('#fly');if(!el)return;var n=list().length,s=solvedCount(),p=pt(s/n);el.style.left=p[0]+'%';el.style.top=p[1]+'%';
+ var y=$('#yarn');if(y){var q=pt(Math.max(0,s-1)/n);y.style.left=q[0]+'%';y.style.top=(q[1]+4)+'%';if(!first){y.classList.remove('roll');void y.offsetWidth;y.classList.add('roll')}}
+ var c=$('#mcnt');if(c)c.innerHTML='🧶 '+ar(s)+' / '+ar(n)}
+function climb(){var el=$('#fly');if(el){el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop')}place(false);
+ if(solvedCount()===list().length)setTimeout(finish,900)}
+function finish(){if(window.FX)FX.bravo();
+ var sec=SEC==='math'?'الرياضيات':'العلوم';
+ var o=document.createElement('div');o.className='fin';o.innerHTML='<div class="fin-in"><img class="fin-tro" src="../timss/img/trophy.webp" alt=""><h2>🏆 وصلتِ إلى القمة!</h2><div>أنهيتِ كل أسئلة '+sec+'.</div><div class="mini">بتوفيق الله ثم بجهدكِ 💖</div><button class="btn" id="cb">🎖️ شهادتي</button> <button class="btn p2" id="cx">إغلاق</button></div>';
+ document.body.appendChild(o);playVoice(['g_praise3']);
+ $('#cx').onclick=function(){o.remove()};$('#cb').onclick=function(){o.remove();cert(sec)}}
+function cert(sec){var o=document.createElement('div');o.className='fin';
+ o.innerHTML='<div class="cert"><img class="cert-bg" src="img/w_frame.webp" alt=""><div class="cert-tx"><img class="cert-rb" src="img/w_ribbon.webp" alt=""><div class="cert-h">شهادة بطلة</div><div>تُمنح هذه الشهادة إلى</div><input id="cn" class="cert-in" placeholder="اكتبي اسمكِ هنا" maxlength="30"><div>لإتمامها تدريب '+sec+'<br>في الاختبار المعياري الأول</div><img class="cert-md" src="img/w_medal.webp" alt=""><div class="cert-m">ركّزتِ فوصلتِ · بتوفيق الله ثم بجهدكِ</div><div class="cert-f">إعداد: عواطف الجهني · جهد شخصي لوجه الله</div></div></div><div class="fin-btns"><button class="btn" id="pr">🖨️ طباعة</button> <button class="btn p2" id="cx2">إغلاق</button></div>';
+ document.body.appendChild(o);$('#cx2').onclick=function(){o.remove()};$('#pr').onclick=function(){window.print()}}
+
+/* ---------- صوت سارة (يشتغل إذا وُجدت الملفات) ---------- */
+var CUR=null;
+function playVoice(list){if(window.FX&&FX.isMuted&&FX.isMuted())return;var i=0;if(CUR){try{CUR.pause()}catch(e){}}
+ (function next(){if(i>=list.length)return;var a=new Audio('voice/mp3/'+list[i++]+'.mp3');CUR=a;a.onended=next;a.onerror=function(){};var p=a.play();if(p&&p.catch)p.catch(function(){})})()}
+function voiceRight(q,first){playVoice([first?'g_praise'+(1+Math.floor(Math.random()*4)):'g_again',q.id+'_why'])}
+function voiceWrong(q){playVoice([q.id+'_ask',q.id+'_why'])}
 
 /* ---------- تجارب متحركة ---------- */
 var LAB={};
