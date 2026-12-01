@@ -90,3 +90,15 @@
 .cert-f{font-size:.6em;opacity:.7;font-weight:700}
 .fin-btns{display:flex;gap:.5rem}
 @media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:fixed;inset:0;margin:auto}.fin{background:#fff}.fin-btns{display:none}}
+
+/* شريط الواتساب المتحرّك (ألوان الهوية تتغيّر من المتغيّرات) */
+:root{--id-dk:#5C0F2E;--id-bg:#A6244F;--id-mint:#5ED3B0;--id-mint-lt:#C9F4E6;--id-white:#FFF9FB;--tk-bg:var(--id-bg);--tk-fg:var(--id-white);--tk-stitch:var(--id-mint);--tk-hi:var(--id-mint)}
+body{padding-bottom:2rem}
+.tick{position:fixed;left:0;right:0;bottom:0;z-index:50;display:block;overflow:hidden;white-space:nowrap;text-decoration:none;color:var(--tk-fg);background:var(--tk-bg) url(../timss/img/sw_pink.webp);background-size:9rem;background-blend-mode:multiply;border-top:.2rem dashed var(--tk-stitch);box-shadow:0 -.2rem 0 var(--id-dk);padding:.22rem 0;font-weight:800;font-size:.72rem}
+.tick-in{display:inline-block;padding-inline-start:100%;animation:tick 32s linear infinite}
+.tick-in>span,.tick-in>i{display:inline-block;margin:0 .8rem;font-style:normal}
+.tick:hover .tick-in,.tick:active .tick-in{animation-play-state:paused}
+.tick .ltr{color:var(--tk-hi)}.tick i{filter:hue-rotate(0)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.tick-in{animation:none;padding-inline-start:0}}
+@media print{.tick{display:none}}

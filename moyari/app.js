@@ -56,7 +56,7 @@ function show(){
   else{tried[i]=1;b.classList.add('bad','dim');ST[q.id]={first:false,solved:!!(ST[q.id]&&ST[q.id].solved)};save();grid();if(window.FX)FX.oops();voiceWrong(q);
    $('#fb').innerHTML='<div class="mfb wrong"><h4>اخترتِ: <bdi>'+opt(q.o[i]).replace(/<img[^>]*>/,'(الشكل '+LET[i]+')')+'</bdi></h4>'+
     '<div>'+fmt(q.w[i])+'</div><div class="ask"><span class="lbl">🤔 اسألي نفسكِ:</span> '+fmt(q.ask)+'</div>'+
-    '<div><span class="lbl">✅ الصحيح:</span> '+LET[q.a]+') '+opt(q.o[q.a]).replace(/<img[^>]*>/,'(الشكل '+LET[q.a]+')')+'</div><div><span class="lbl">ليش؟</span> '+fmt(q.why)+'</div>'+
+    '<div><span class="lbl">✅ الصحيح:</span> '+LET[q.a]+') '+opt(q.o[q.a]).replace(/<img[^>]*>/,'(الشكل '+LET[q.a]+')')+'</div><div><span class="lbl">لماذا؟</span> '+fmt(q.why)+'</div>'+
     '<div class="mini">الآن اختاري الإجابة الصحيحة بنفسكِ 👆</div></div>';
    if(q.lab&&LAB[q.lab.t])LAB[q.lab.t]($('#lab'),q.lab)}
   window.scrollTo&&setTimeout(function(){var f=$('#fb');f&&f.scrollIntoView&&f.scrollIntoView({behavior:'smooth',block:'nearest'})},50)}});
@@ -69,11 +69,13 @@ function pt(f){var n=PATH.length-1,t=Math.max(0,Math.min(1,f))*n,i=Math.min(n-1,
 function solvedCount(){return list().filter(function(q){return ST[q.id]&&ST[q.id].solved}).length}
 function mountain(){var el=$('#mt');if(!el)return;var n=list().length;
  el.innerHTML='<img class="mt-bg" src="img/w_mountain.webp" alt=""><img class="mt-fly" id="fly" src="../timss/img/butterfly.webp" alt=""><img class="mt-yarn" id="yarn" src="img/w_yarn.webp" alt=""><div class="mt-cnt" id="mcnt"></div>';
- place(true)}
+ place(true);flap(900)}
+var FL=null,FO=true,FSRC=['../timss/img/butterfly.webp','img/w_fly2.webp'];(function(){FSRC.forEach(function(s){var i=new Image();i.src=s})})();
+function flap(ms){if(FL)clearInterval(FL);FL=setInterval(function(){var f=$('#fly');if(!f){clearInterval(FL);return}FO=!FO;f.src=FSRC[FO?0:1]},ms)}
 function place(first){var el=$('#fly');if(!el)return;var n=list().length,s=solvedCount(),p=pt(s/n);el.style.left=p[0]+'%';el.style.top=p[1]+'%';
  var y=$('#yarn');if(y){var q=pt(Math.max(0,s-1)/n);y.style.left=q[0]+'%';y.style.top=(q[1]+4)+'%';if(!first){y.classList.remove('roll');void y.offsetWidth;y.classList.add('roll')}}
  var c=$('#mcnt');if(c)c.innerHTML='🧶 '+ar(s)+' / '+ar(n)}
-function climb(){var el=$('#fly');if(el){el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop')}place(false);
+function climb(){var el=$('#fly');if(el){el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop')}flap(140);setTimeout(function(){flap(900)},1100);place(false);
  if(solvedCount()===list().length)setTimeout(finish,900)}
 function finish(){if(window.FX)FX.bravo();
  var sec=SEC==='math'?'الرياضيات':'العلوم';
