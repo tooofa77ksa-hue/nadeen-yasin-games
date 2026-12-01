@@ -91,14 +91,19 @@
 .fin-btns{display:flex;gap:.5rem}
 @media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:fixed;inset:0;margin:auto}.fin{background:#fff}.fin-btns{display:none}}
 
-/* شريط الواتساب المتحرّك (ألوان الهوية تتغيّر من المتغيّرات) */
-:root{--id-dk:#5C0F2E;--id-bg:#A6244F;--id-mint:#5ED3B0;--id-mint-lt:#C9F4E6;--id-white:#FFF9FB;--tk-bg:var(--id-bg);--tk-fg:var(--id-white);--tk-stitch:var(--id-mint);--tk-hi:var(--id-mint)}
-body{padding-bottom:2rem}
-.tick{position:fixed;left:0;right:0;bottom:0;z-index:50;display:block;overflow:hidden;white-space:nowrap;text-decoration:none;color:var(--tk-fg);background:var(--tk-bg) url(../timss/img/sw_pink.webp);background-size:9rem;background-blend-mode:multiply;border-top:.2rem dashed var(--tk-stitch);box-shadow:0 -.2rem 0 var(--id-dk);padding:.22rem 0;font-weight:800;font-size:.72rem}
-.tick-in{display:inline-block;padding-inline-start:100%;animation:tick 32s linear infinite}
-.tick-in>span,.tick-in>i{display:inline-block;margin:0 .8rem;font-style:normal}
+/* شريط الواتساب: يمشي مثل شريط الأخبار، بألوان الهوية وملمس الصوف */
+:root{--id-dk:#5C0F2E;--id-bg:#A6244F;--id-mint:#5ED3B0;--id-mint-lt:#C9F4E6;--id-white:#FFF9FB}
+body{padding-bottom:2.1rem}
+.tick{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:stretch;text-decoration:none;color:var(--id-white);background:var(--id-bg) url(../timss/img/sw_pink.webp);background-size:8rem;background-blend-mode:multiply;border-top:.18rem dashed var(--id-mint);box-shadow:0 -.2rem 0 var(--id-dk);font-weight:800;font-size:.72rem;line-height:1.9}
+.tick-lbl{flex:0 0 auto;display:flex;align-items:center;padding:0 .7rem;background:var(--id-mint) url(../timss/img/sw_cream.webp);background-size:6rem;background-blend-mode:multiply;color:var(--id-dk);border-inline-end:.18rem dashed var(--id-dk);z-index:1}
+.tick-win{flex:1;overflow:hidden;white-space:nowrap}
+.tick-in{display:inline-flex;animation:news 40s linear infinite}
+.tick-in .half{display:inline-flex;align-items:center;flex:0 0 auto}
+.tick-in .half>span,.tick-in .half>i{margin:0 .9rem;font-style:normal}
 .tick:hover .tick-in,.tick:active .tick-in{animation-play-state:paused}
-.tick .ltr{color:var(--tk-hi)}.tick i{filter:hue-rotate(0)}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(100%)}}
-@media (prefers-reduced-motion:reduce){.tick-in{animation:none;padding-inline-start:0}}
+.tick .ltr{color:var(--id-mint-lt)}
+@keyframes news{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.tick-in{animation:none}}
 @media print{.tick{display:none}}
+/* شاشة كبيرة / بروجكتر */
+@media (min-width:1100px){main{max-width:62rem}.mtn{max-width:40rem}.tick{font-size:.8rem}}

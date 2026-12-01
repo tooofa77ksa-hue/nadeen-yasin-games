@@ -14,6 +14,7 @@ function fmt(s){if(!s)return '';
 function opt(o){return o.indexOf('img:')===0?'<img src="img/'+o.slice(4)+'.webp" alt="">':fmt(o)}
 var PRAISE=['ركّزتِ فوصلتِ 🌷','تأنّيتِ فأصبتِ ✨','بتوفيق الله ثم بجهدكِ 💖','قرأتِ جيدًا وأجبتِ بثقة 🌸'];
 function praise(){return PRAISE[Math.floor(Math.random()*PRAISE.length)]}
+var fsb=$('#fs'),de=document.documentElement;if(fsb&&(de.requestFullscreen||de.webkitRequestFullscreen)){fsb.style.display='block';fsb.onclick=function(){var d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{(de.requestFullscreen||de.webkitRequestFullscreen).call(de)}}}
 var snd=$('#snd');if(window.FX&&FX.isMuted&&FX.isMuted())snd.textContent='🔇';snd.onclick=function(){var m=FX.toggle();snd.textContent=m?'🔇':'🔊'};
 
 /* ---------- الرئيسية ---------- */
