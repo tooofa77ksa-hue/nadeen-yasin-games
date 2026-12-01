@@ -22,9 +22,9 @@ function home(){
  app.innerHTML='<div class="head"><img class="logo" src="img/trophy.webp" alt=""><h1>قمة الصوف 🧶</h1><div class="sub">تدريب على الاختبار المعياري الأول · الصف الرابع</div></div>'+
  '<div class="games">'+
  '<div class="g yarn paper" id="g1"><div class="ic">🧵📘</div><h2>🧶 تدريب فردي</h2><div class="what"><b>ألعبين وحدكِ.</b> '+ar(cm)+' سؤالًا في الرياضيات و'+ar(cs)+' في العلوم. إذا أخطأتِ نشرح لكِ <b>لماذا</b> اختيارك غلط، ولماذا الجواب الصحيح صحيح، ونجرّب معًا بالحركة.</div><span class="tag">جاهز</span></div>'+
- '<div class="g yarn paper" id="g2" style="animation-delay:.1s"><div class="ic">🌹⭐☁️🦋</div><h2>🏔️ سباق الفرق على القمة</h2><div class="what"><b>للمعلمة والبنات.</b> تفتح المعلمة اللوحة على البروجكتر ويظهر كود، وكل بنت تدخل باسمها، وفرق من ٤ أو ٥ بنات تتسلّق فراشاتها جبل الصوف.</div><span class="tag">هذا شكل أول (نموذج)</span></div>'+
+ '<div class="g yarn paper" id="g2" style="animation-delay:.1s"><div class="ic">🌹⭐☁️🦋</div><h2>🏔️ سباق الفرق على القمة</h2><div class="what"><b>للمعلمة والبنات.</b> تفتح المعلمة اللوحة على البروجكتر ويظهر كود، وكل بنت تدخل باسمها، وفرق من ٤ أو ٥ بنات تتسلّق فراشاتها جبل الصوف.</div><span class="tag">قريبًا</span></div>'+
  '</div><div class="note">🌷 لا درجات ولا ترتيب بين الطالبات، والخطأ عندنا «غرزة نعيدها». الأسئلة من اختبار اليوم بعد انتهاء وقته.</div>';
- $('#g1').onclick=function(){if(window.FX)FX.pop();solo()};$('#g2').onclick=function(){if(window.FX)FX.pop();teamHome()}}
+ $('#g1').onclick=function(){if(window.FX)FX.pop();solo()};}
 
 /* ---------- التدريب الفردي ---------- */
 function solo(){
