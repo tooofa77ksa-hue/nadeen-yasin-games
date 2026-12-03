@@ -10,7 +10,7 @@ function list(){return D.filter(function(q){return q.sec===SEC})}
 /* نص: كسور مرصوصة + معادلات اتجاهها ثابت */
 function fmt(s){if(!s)return '';
  s=s.replace(/([٠-٩]+)\/([٠-٩]+)/g,'<span class="fr"><span class="n">$1</span><span class="d">$2</span></span>');
- return s.replace(/[٠-٩(][٠-٩()\s+\-−×÷=<>.،]*[٠-٩)]/g,function(m){return /[+\-−×÷=<>]/.test(m)?'<bdi dir="ltr">'+m+'</bdi>':m})}
+ return s.replace(/[٠-٩(][٠-٩()\s+\-−×÷=<>.،]*[٠-٩)]/g,function(m){return /[+\-−×÷=<>]/.test(m)?'<bdi dir="rtl">'+m+'</bdi>':m})}
 function opt(o){return o.indexOf('img:')===0?'<img src="img/'+o.slice(4)+'.webp" alt="">':fmt(o)}
 var PRAISE=['ركّزتِ فوصلتِ 🌷','تأنّيتِ فأصبتِ ✨','بتوفيق الله ثم بجهدكِ 💖','قرأتِ جيدًا وأجبتِ بثقة 🌸'];
 function praise(){return PRAISE[Math.floor(Math.random()*PRAISE.length)]}
@@ -109,15 +109,15 @@ LAB.frac=function(el,c){var on=[];for(var i=0;i<c.s;i++)on.push(i);
   h+='</div><div>مظلّل: '+fmt(ar(on.length)+'/'+ar(c.d))+' · غير مظلّل: '+fmt(ar(c.d-on.length)+'/'+ar(c.d))+'</div>';el.className='lab';el.innerHTML=h;
   el.querySelectorAll('i').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,k=on.indexOf(i);if(k>=0)on.splice(k,1);else on.push(i);draw()}})}draw()};
 LAB.fracden=function(el){var d=5;function draw(){var h='<h4>🔬 حرّكي المقام وشاهدي الجزء</h4><div class="fbar">';for(var i=0;i<d;i++)h+='<i class="'+(i<2?'on':'')+'"></i>';
-  h+='</div><div>'+fmt(ar(2)+'/'+ar(d))+' = '+ar((2/d).toFixed(2))+'</div><div class="row"><button id="mn">− جزء</button><button id="pl">+ جزء</button></div><div class="mini">كلما زاد عدد الأجزاء صغر كل جزء</div>';el.className='lab';el.innerHTML=h;
+  h+='</div><div>'+fmt(ar(2)+'/'+ar(d))+' = '+ar((2/d).toFixed(2)).replace('.','٫')+'</div><div class="row"><button id="mn">− جزء</button><button id="pl">+ جزء</button></div><div class="mini">كلما زاد عدد الأجزاء صغر كل جزء</div>';el.className='lab';el.innerHTML=h;
   $('#mn').onclick=function(){if(d>3)d--;draw()};$('#pl').onclick=function(){if(d<14)d++;draw()}}draw()};
 LAB.range=function(el,c){var v=100;function draw(){var ok=v>c.lo&&v<c.hi;el.className='lab';el.innerHTML='<h4>🔬 حرّكي الطول</h4><input type="range" min="100" max="150" value="'+v+'" id="rg" style="width:90%"><div style="font-size:1.3rem;font-weight:800">'+ar(v)+' سم → '+(ok?'✅ يركب':'❌ لا يركب')+'</div><div class="mini">بين '+ar(c.lo)+' و'+ar(c.hi)+' دون الطرفين</div>';
   $('#rg').oninput=function(){v=+this.value;draw()};}draw()};
-LAB.rect=function(el){var w=6;function draw(){var p=2*(12+w);el.className='lab';el.innerHTML='<h4>🔬 غيّري العرض وراقبي المحيط</h4><input type="range" min="4" max="14" value="'+w+'" id="rg" style="width:90%"><div style="font-size:1.1rem;font-weight:800"><bdi dir="ltr">'+ar(2)+' × ('+ar(12)+' + '+ar(w)+') = '+ar(p)+'</bdi> '+(p===40?'✅':'')+'</div><div class="mini">العرض: '+ar(w)+' م — نريد المحيط ٤٠</div>';
+LAB.rect=function(el){var w=6;function draw(){var p=2*(12+w);el.className='lab';el.innerHTML='<h4>🔬 غيّري العرض وراقبي المحيط</h4><input type="range" min="4" max="14" value="'+w+'" id="rg" style="width:90%"><div style="font-size:1.1rem;font-weight:800"><bdi dir="rtl">'+ar(2)+' × ('+ar(12)+' + '+ar(w)+') = '+ar(p)+'</bdi> '+(p===40?'✅':'')+'</div><div class="mini">العرض: '+ar(w)+' م — نريد المحيط ٤٠</div>';
   $('#rg').oninput=function(){w=+this.value;draw()};}draw()};
-LAB.cubes=function(el){var s='<h4>🔬 عدّي المكعبات</h4><div class="cubes"><div class="lay"><b class="t"></b><b class="t"></b></div><div class="mini">الطبقة العلوية: ٢</div><div class="lay">';for(var i=0;i<6;i++)s+='<b></b>';s+='</div><div class="mini">الطبقة السفلى: ٣ صفوف × ٢ = ٦</div></div><div style="font-weight:800"><bdi dir="ltr">٦ + ٢ = ٨</bdi></div>';el.className='lab';el.innerHTML=s};
+LAB.cubes=function(el){var s='<h4>🔬 عدّي المكعبات</h4><div class="cubes"><div class="lay"><b class="t"></b><b class="t"></b></div><div class="mini">الطبقة العلوية: ٢</div><div class="lay">';for(var i=0;i<6;i++)s+='<b></b>';s+='</div><div class="mini">الطبقة السفلى: ٣ صفوف × ٢ = ٦</div></div><div style="font-weight:800"><bdi dir="rtl">٦ + ٢ = ٨</bdi></div>';el.className='lab';el.innerHTML=s};
 LAB.addtest=function(el,c){function draw(r,a){var h='<h4>🔬 ابدئي من '+ar(c.start)+' وجرّبي</h4><div class="row">';c.adds.forEach(function(x,i){h+='<button data-i="'+i+'">+ '+ar(x)+'</button>'});h+='</div>';
-  if(r!=null)h+='<div style="font-size:1.1rem;font-weight:800"><bdi dir="ltr">'+ar(c.start)+' + '+ar(a)+' = '+ar(r)+'</bdi> '+(r===c.target?'✅ هو '+ar(c.target):'❌ المطلوب '+ar(c.target))+'</div>';
+  if(r!=null)h+='<div style="font-size:1.1rem;font-weight:800"><bdi dir="rtl">'+ar(c.start)+' + '+ar(a)+' = '+ar(r)+'</bdi> '+(r===c.target?'✅ هو '+ar(c.target):'❌ المطلوب '+ar(c.target))+'</div>';
   el.className='lab';el.innerHTML=h;el.querySelectorAll('button').forEach(function(b){b.onclick=function(){var a=c.adds[+b.dataset.i];draw(c.start+a,a)}})}draw()};
 LAB.bars=function(el,c){var h='<h4>🔬 قارني أطوال الأجزاء المظلّلة</h4>';c.fr.forEach(function(f,i){h+='<div class="mini" style="text-align:right">'+c.lab[i]+' ('+fmt(ar(f[0])+'/'+ar(f[1]))+')</div><div class="fbar" style="gap:0">';for(var k=0;k<f[1];k++)h+='<i style="cursor:default;border-radius:0" class="'+(k<f[0]?'on':'')+'"></i>';h+='</div>'});el.className='lab';el.innerHTML=h};
 LAB.sym=function(el){var L=['H','T','A','F'],h='<h4>🔬 اطوي الحرف وانظري إلى نصفيه</h4><div class="letters4">';L.forEach(function(x){var ok=x!=='F';h+='<div class="c"><div class="pr"><span>'+x+'</span><span>'+x+'</span></div><small>'+(ok?'✅ ينطبق':'❌ لا ينطبق')+'</small></div>'});h+='</div><div class="mini">النصف الأيمن هو انعكاس النصف الأيسر</div>';el.className='lab';el.innerHTML=h};

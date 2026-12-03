@@ -40,7 +40,7 @@
 .dg .box{height:2.6rem;line-height:2.6rem;border-radius:.6rem;background:#fff0e2;border:.12rem solid var(--pink);font-size:1.5rem;font-weight:800}
 .dg .box.chg{background:#ffe066;border-color:#e0a400;animation:pop .4s}
 .dg .nm{font-size:.62rem;line-height:1.2;margin-top:.1rem;color:var(--rasp)}
-.fbar{display:flex;direction:ltr;gap:.2rem;max-width:22rem;margin:.3rem auto}
+.fbar{display:flex;direction:rtl;gap:.2rem;max-width:22rem;margin:.3rem auto}
 .fbar i{flex:1;height:1.9rem;border-radius:.3rem;border:.1rem solid #b83b5e;background:#fff;cursor:pointer}
 .fbar i.on{background:#f06595}
 .cubes{display:flex;flex-direction:column;align-items:center;gap:.25rem;margin:.3rem 0}
