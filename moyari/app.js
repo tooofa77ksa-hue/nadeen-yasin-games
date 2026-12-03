@@ -148,5 +148,10 @@ function join(){
  app.innerHTML='<button class="back" id="bk">→ رجوع</button><div class="yarn paper qbox"><h2>ندخل بالكود</h2><input class="codein" inputmode="numeric" maxlength="4" placeholder="٠٠٠٠" style="width:100%;font:800 2rem \'B\';text-align:center;border-radius:1rem;border:.15rem solid var(--pink);margin:.3rem 0"><input placeholder="اكتبي اسمكِ" style="width:100%;font:800 1.2rem \'B\';text-align:center;border-radius:1rem;border:.15rem solid var(--pink);margin:.3rem 0;padding:.3rem"><div class="mini">اختاري فريقكِ:</div><div class="mtm">'+
  TEAMS.map(function(t){return '<div class="t" style="background:'+t[2]+'">'+t[1]+'<small>'+t[0]+'</small></div>'}).join('')+'</div><div class="pv">⚠️ شكل أول للعرض فقط. لا يُحفظ اسم أي طالبة.</div></div>';
  $('#bk').onclick=teamHome}
+
+/* الأرقام إنجليزية (1 2 3) في كل الصفحة: طلب ولية الأمر */
+(function(){var M={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','٫':'.'},R=/[٠-٩٫]/g;
+function fix(n){if(n.nodeType===3){if(R.test(n.nodeValue)){R.lastIndex=0;n.nodeValue=n.nodeValue.replace(R,function(c){return M[c]})}R.lastIndex=0}else if(n.nodeType===1){if(n.placeholder&&R.test(n.placeholder)){n.placeholder=n.placeholder.replace(R,function(c){return M[c]})}R.lastIndex=0;for(var c=n.firstChild;c;c=c.nextSibling)fix(c)}}
+fix(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(fix)})}).observe(document.body,{childList:true,subtree:true,characterData:true})})();
 home();
 })();
