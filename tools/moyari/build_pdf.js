@@ -43,4 +43,7 @@ function groups(){let h='',key=`<div class="key"><h2 style="color:#5c0f2e">مف�
 (async()=>{const b=await chromium.launch();const p=await b.newPage();
  async function pdf(body,name){await p.setContent(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${body}</body></html>`,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);await p.pdf({path:OUT+name,format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:FOOT});console.log(name,Math.round(fs.statSync(OUT+name).size/1024)+'KB')}
  await pdf(book('a'),'sci_tr_teacher_answers.pdf');await pdf(book('q'),'sci_tr_questions.pdf');
- const [g,k]=groups();await pdf(g,'sci_tr_groups_sheets.pdf');await pdf(k,'sci_tr_groups_key.pdf');await b.close()})();
+ // ملف مستقل لكل مجال (بإجابات وبلا إجابات): طلب المعلمة «مجال اليوم»
+ for(const d of DOMS)for(const tag of ['a','q']){const L=list(tag,d[0]);
+  await pdf(`<div class="dh" style="background:${d[3]};page-break-before:auto"><span>${d[2]} مجال ${d[1]} — ${tag==='a'?'بالإجابات':'بلا إجابات'}</span><small>${L.length} سؤالًا · معلمة المادة: ${TEACHER}</small></div>`+L.map((x,i)=>card(x,i+1,d)).join(''),`sci_${d[0]}_${tag==='a'?'answers':'questions'}.pdf`)}
+ await b.close()})();
