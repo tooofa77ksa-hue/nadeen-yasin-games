@@ -146,3 +146,5 @@ body{padding-bottom:2.1rem}
 @media (min-width:1000px){.hgrid{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}.hgrid .mtn{max-width:100%}.hgrid .qtext{font-size:1.12rem;line-height:1.5}.hgrid .mopt,.hgrid .mfb{font-size:1rem}.hgrid .mopt{padding-top:.3rem;padding-bottom:.3rem}.hgrid .qimg{max-height:30vh;min-width:0}.hgrid .scb{grid-template-columns:1fr 1fr}.hgrid .qbox{padding-top:.4rem;padding-bottom:.4rem}}
 @media (min-width:1000px){.hgrid .hcol,.hgrid .qbox{height:calc(100vh - 8rem);overflow:hidden;max-height:none}.hgrid .qtext{font-size:1.3rem}.hgrid .mopt,.hgrid .mfb{font-size:1.15rem}main:has(.hgrid) .back{margin:.1rem auto}}
 @media (min-width:1000px){.hgrid .qimg{max-height:40vh}}
+.sidebox{margin-top:.8rem;padding:.6rem;border-radius:1.4rem;background:rgba(255,243,234,.35);border:.15rem dashed #fff3ea}
+.sidet{text-align:center;color:#fff;font:800 1.15rem 'B';text-shadow:0 .1rem 0 rgba(60,0,20,.6);margin-bottom:.3rem}.sidet.sm{font-size:.85rem;margin:.4rem 0 0;opacity:.95}

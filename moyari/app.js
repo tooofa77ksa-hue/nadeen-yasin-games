@@ -5,15 +5,17 @@ var app=$('#app'),D=window.MOY,LET=['أ','ب','ج','د'];
 var CFG=window.MOY_CFG||{sub:'math'},B=CFG.base||'',SCI=CFG.sub==='sci';
 var SEC=CFG.sub,DOM='',SRC='',IDX=0,KEY='moy_gr4_v1',ST={};
 var DOMS=[['phys','الفيزياء','⚡','#4f7fd6'],['bio','الأحياء','🌱','#3f9a5c'],['earth','علم الأرض','🌍','#c9822a']];
+/* الاختبارات الفعلية توضع على جنب، وكل اختبار جديد يُضاف هنا بمصدره (src) */
+var TESTS=[['t1','المعياري الأول']];
 var SDOM={bio:[1,2,3,4,5,6,7,8,9,10,24],phys:[11,12,13,14,15,16,17,18,19],earth:[20,21,22,23,25]};
 D.forEach(function(q){if(q.sec==='sci'&&!q.dom)for(var k in SDOM)if(SDOM[k].indexOf(+q.id.slice(1))>=0)q.dom=k;if(!q.src)q.src='t1'});
-function domName(){if(DOM==='t1')return 'الاختبار المعياري الأول';for(var i=0;i<DOMS.length;i++)if(DOMS[i][0]===DOM)return DOMS[i][1];return SCI?'العلوم':'الرياضيات'}
+function domName(){for(var j=0;j<TESTS.length;j++)if(TESTS[j][0]===DOM)return 'الاختبار '+TESTS[j][1];for(var i=0;i<DOMS.length;i++)if(DOMS[i][0]===DOM)return DOMS[i][1];return SCI?'العلوم':'الرياضيات'}
 var SUBN=SCI?'العلوم':'الرياضيات';
 try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 var AD='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/[0-9]/g,function(d){return AD[d]})}
 /* العلوم: المجالات الثلاثة من النماذج التدريبية، و«الاختبار المعياري الأول» قسم على جنب */
-function pool(dom){return D.filter(function(q){if(q.sec!==SEC)return false;if(!SCI||!dom)return true;return dom==='t1'?q.src==='t1':(q.src==='tr'&&q.dom===dom)})}
+function pool(dom){return D.filter(function(q){if(q.sec!==SEC)return false;if(!SCI||!dom)return true;return q.src===dom||(q.src==='tr'&&q.dom===dom)})}
 function list(){return pool(DOM)}
 /* نص: كسور مرصوصة + معادلات اتجاهها ثابت */
 function fmt(s){if(!s)return '';
@@ -39,11 +41,11 @@ var GR0=$('#green')?$('#green').innerHTML:'';function setGreen(race){var g=$('#g
 /* ---------- التدريب الفردي ---------- */
 function domPick(title,cb,back){
  app.innerHTML='<button class="back" id="bk">→ رجوع</button><div class="head"><h1>'+title+'</h1><div class="sub">كل الأسئلة تكون من المجال الذي نختاره فقط</div></div><div class="doms">'+
- DOMS.map(function(d){return '<button class="dom yarn" data-d="'+d[0]+'" style="--c:'+d[3]+'"><span class="de">'+d[2]+'</span><b>'+d[1]+'</b><small>'+ar(pool(d[0]).length)+' سؤالًا</small></button>'}).join('')+'</div><button class="dom side yarn" data-d="t1"><b>📄 الاختبار المعياري الأول</b><small>'+ar(pool('t1').length)+' سؤالًا · قسم مستقل</small></button>';
+ DOMS.map(function(d){return '<button class="dom yarn" data-d="'+d[0]+'" style="--c:'+d[3]+'"><span class="de">'+d[2]+'</span><b>'+d[1]+'</b><small>'+ar(pool(d[0]).length)+' سؤالًا</small></button>'}).join('')+'</div><div class="sidebox"><div class="sidet">📄 ما جاء في الاختبارات المعيارية</div>'+TESTS.map(function(t){return '<button class="dom side yarn" data-d="'+t[0]+'"><b>'+t[1]+'</b><small>'+ar(pool(t[0]).length)+' سؤالًا</small></button>'}).join('')+'<div class="sidet sm">المعياري الثاني يُضاف هنا بعد اختباره</div></div>';
  $('#bk').onclick=back;document.querySelectorAll('.dom').forEach(function(b){b.onclick=function(){if(window.FX)FX.pop();cb(b.dataset.d)}})}
 function solo(){
  if(SCI&&!DOM)return domPick('ما مجال اليوم؟',function(d){DOM=d;SRC='';IDX=0;solo()},home);
- app.innerHTML='<button class="back" id="bk">→ '+(SCI?'المجالات':'الرئيسية')+'</button><div class="mhd">'+(SCI?(DOM==='t1'?'':'مجال ')+domName():'الرياضيات')+'</div><div id="mt" class="mtn"></div><div class="qgrid" id="qg"></div><div id="qv"></div>';
+ app.innerHTML='<button class="back" id="bk">→ '+(SCI?'المجالات':'الرئيسية')+'</button><div class="mhd">'+(SCI?(/^t\d/.test(DOM)?'':'مجال ')+domName():'الرياضيات')+'</div><div id="mt" class="mtn"></div><div class="qgrid" id="qg"></div><div id="qv"></div>';
  $('#bk').onclick=function(){if(SCI){DOM='';solo()}else home()};
  mountain();grid();show()}
 function qsrc(q){return q.src==='tr'?'<div class="qsrc">النموذج التدريبي '+ar(q.m)+' · سؤال '+ar(q.n)+' · ص'+ar(q.pg)+'</div>':''}
