@@ -33,7 +33,7 @@ function home(){
  app.innerHTML='<div class="head"><img class="logo" src="'+B+'img/trophy.webp" alt=""><h1>قمة الصوف 🧶 '+SUBN+'</h1><div class="sub">تدريب على الاختبار المعياري · '+SUBN+' · الصف الرابع</div></div>'+
  '<div class="games">'+
  '<div class="g yarn paper" id="g1"><div class="ic">🧵📘</div><h2>🧶 لعب فردي</h2><div class="what"><b>تلعبين وحدكِ.</b> '+ar(n)+' سؤالًا في '+SUBN+(SCI?' في ٣ مجالات: الفيزياء، والأحياء، وعلم الأرض، ومعها الاختبار المعياري الأول':'')+'. إذا أخطأتِ نشرح لكِ <b>لماذا</b> اختياركِ غلط، ولماذا الجواب الصحيح صحيح.</div><span class="tag">بلا وقت</span></div>'+
- '<div class="g yarn paper" id="g2" style="animation-delay:.1s"><div class="ic">'+TEAMS.slice(0,4).map(function(t){return t[1]}).join('')+'</div><h2>🏔️ لعب مجموعات</h2><div class="what"><b>للمعلمة والبنات.</b> تفتح المعلمة اللوحة على البروجكتر ويظهر كود، وكل بنت تدخل بالكود واسمها، وتتوزّع البنات على '+(SCI?'مجموعات الفضاء':'الفرق')+'، والسرعة تُحسب.</div><span class="tag">سباق</span></div>'+
+ '<div class="g yarn paper" id="g2" style="animation-delay:.1s"><div class="ic">'+TEAMS.slice(0,4).map(function(t){return t[1]}).join('')+'</div><h2>🏔️ لعب مجموعات</h2><div class="what"><b>للمعلمة والبنات.</b> تفتح المعلمة اللوحة على البروجكتر ويظهر كود، وكل بنت تدخل بالكود واسمها، وتتوزّع البنات على المجموعات، والسرعة تُحسب.</div><span class="tag">سباق</span></div>'+
  '</div><div class="note">🌷 الخطأ عندنا «غرزة نعيدها»، ولا يُعرض اسم من أخطأت.</div>';
  $('#g1').onclick=function(){if(window.FX)FX.pop();DOM='';SRC='';IDX=0;solo()};$('#g2').onclick=function(){if(window.FX)FX.pop();teamHome()}}
 var GR0=$('#green')?$('#green').innerHTML:'';function setGreen(race){var g=$('#green');if(g)g.innerHTML=race?'🏁 لعب المجموعات: الجواب جواب المجموعة، اقرئي جيدًا ثم أجيبي، والسرعة تُحسب':GR0}
@@ -145,7 +145,7 @@ LAB.shadow=function(el){var x=20;function draw(){var sx=x,left=sx>50,len=Math.ab
  $('#rg').oninput=function(){x=+this.value;draw()}}draw()};
 
 /* ---------- لعب المجموعات: المعلمة على البروجكتر، وكل بنت تدخل بالكود واسمها ---------- */
-var TEAMS=SCI?[['مجموعة الشمس','☀️','#e39a1c'],['مجموعة القمر','🌙','#6f7fc9'],['مجموعة النجوم','⭐','#c98a00','star'],['مجموعة الكواكب','🪐','#b0649b'],['مجموعة المجرّة','🌌','#3f6fb5']]
+var TEAMS=SCI?[['مجموعة الطاقة','⚡','#4f7fd6'],['مجموعة النبات','🌱','#3f9a5c'],['مجموعة الأرض','🌍','#c9822a'],['مجموعة الفراشة','🦋','#8b66c9']]
  :[['فريق الورد','🌹','#e8798f','rose'],['فريق النجوم','⭐','#d99a1f','star'],['فريق الغيوم','☁️','#4f9fd6','cloud'],['فريق الفراشات','🦋','#8b66c9','butterfly'],['فريق الفراولة','🍓','#d9534f','strawberry']];
 var LOCAL=/[?&]local=1/.test(location.search),NET=null,H=null,C=null,PID='moy4'+CFG.sub;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -206,7 +206,7 @@ function hostDraw(){if(!H)return;var h='<button class="back" id="bk">→ إنه�
  if(H.phase==='lobby'){
   h+='<div class="yarn paper qbox"><div class="mini" style="text-align:center">من «أنا طالبة» اكتبن هذا الكود ثم الاسم</div><div class="mcode">'+H.code+'</div>';
   if(SCI)h+='<div class="hrow"><b>مجال اليوم:</b> '+DOMS.map(function(d){return '<button class="chip dm'+(H.dom===d[0]?' on':'')+'" data-d="'+d[0]+'">'+d[2]+' '+d[1]+' ('+ar(pool(d[0]).length)+')</button>'}).join('')+'<button class="chip dm'+(H.dom==='t1'?' on':'')+'" data-d="t1">📄 المعياري الأول ('+ar(pool('t1').length)+')</button></div>';
-  h+='<div class="hrow"><b>عدد المجموعات:</b> '+[2,3,4,5].map(function(k){return '<button class="chip nt'+(H.nT===k?' on':'')+'" data-k="'+k+'">'+ar(k)+'</button>'}).join('')+'</div>'+
+  h+='<div class="hrow"><b>عدد المجموعات:</b> '+[2,3,4,5].filter(function(k){return k<=TEAMS.length}).map(function(k){return '<button class="chip nt'+(H.nT===k?' on':'')+'" data-k="'+k+'">'+ar(k)+'</button>'}).join('')+'</div>'+
   '<div class="hrow"><b>عدد الأسئلة:</b> '+[5,10,15,20,999].map(function(k){return '<button class="chip nq'+(H.n===k?' on':'')+'" data-k="'+k+'">'+(k===999?'كل أسئلة المجال':ar(k))+'</button>'}).join('')+'</div>'+
   '<div class="mtm">';for(var t=0;t<H.nT;t++)h+='<div class="t" style="background:'+TEAMS[t][2]+'">'+TEAMS[t][1]+' '+TEAMS[t][0]+'<small>'+(members(t).map(function(id){return esc(H.P[id].name)}).join(' · ')||'…')+'</small></div>';
   h+='</div><div class="mini" style="text-align:center">عدد الطالبات: '+ar(H.order.length)+'</div><div class="nav"><button class="btn g2" id="go">ابدئي اللعب ←</button></div><div class="mini" id="hm" style="text-align:center"></div></div>'}
