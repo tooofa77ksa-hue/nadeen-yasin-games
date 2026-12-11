@@ -1,4 +1,4 @@
-/* قمة الصوف — إضافات فوق ستايل رحلة الكنز (../timss/style.css) */
+/* قمة الصوف — إضافات فوق base.css */
 .mtabs{display:flex;gap:.5rem;margin:.4rem 0}
 .mtab{flex:1;font:800 1.05rem 'B';border:0;border-radius:1.2rem;padding:.5rem;background:#fff3ea;color:var(--rasp);box-shadow:0 .25rem 0 rgba(90,0,30,.4);cursor:pointer}
 .mtab.on{background:var(--rasp);color:#fff}
@@ -94,8 +94,8 @@
 /* شريط الواتساب: يمشي مثل شريط الأخبار، بألوان الهوية وملمس الصوف */
 :root{--id-dk:#5C0F2E;--id-bg:#A6244F;--id-mint:#5ED3B0;--id-mint-lt:#C9F4E6;--id-white:#FFF9FB}
 body{padding-bottom:2.1rem}
-.tick{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:stretch;text-decoration:none;color:var(--id-white);background:var(--id-bg) url(../timss/img/sw_pink.webp);background-size:8rem;background-blend-mode:multiply;border-top:.18rem dashed var(--id-mint);box-shadow:0 -.2rem 0 var(--id-dk);font-weight:800;font-size:.72rem;line-height:1.9}
-.tick-lbl{flex:0 0 auto;display:flex;align-items:center;padding:0 .7rem;background:var(--id-mint) url(../timss/img/sw_cream.webp);background-size:6rem;background-blend-mode:multiply;color:var(--id-dk);border-inline-end:.18rem dashed var(--id-dk);z-index:1}
+.tick{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:stretch;text-decoration:none;color:var(--id-white);background:var(--id-bg) url(img/sw_pink.webp);background-size:8rem;background-blend-mode:multiply;border-top:.18rem dashed var(--id-mint);box-shadow:0 -.2rem 0 var(--id-dk);font-weight:800;font-size:.72rem;line-height:1.9}
+.tick-lbl{flex:0 0 auto;display:flex;align-items:center;padding:0 .7rem;background:var(--id-mint) url(img/sw_cream.webp);background-size:6rem;background-blend-mode:multiply;color:var(--id-dk);border-inline-end:.18rem dashed var(--id-dk);z-index:1}
 .tick-win{flex:1;overflow:hidden;white-space:nowrap}
 .tick-in{display:inline-flex;animation:news 40s linear infinite}
 .tick-in .half{display:inline-flex;align-items:center;flex:0 0 auto}
@@ -107,3 +107,42 @@ body{padding-bottom:2.1rem}
 @media print{.tick{display:none}}
 /* شاشة كبيرة / بروجكتر */
 @media (min-width:1100px){main{max-width:62rem}.mtn{max-width:40rem}.tick{font-size:.8rem}}
+/* ===== المجالات، الجداول، لعب المجموعات ===== */
+.mhd{text-align:center;font:800 1.25rem 'B';color:var(--rasp);margin:.2rem 0}
+.doms{display:grid;gap:.8rem;margin:.6rem 0}
+.dom{font-family:'B';border:0;cursor:pointer;padding:1rem .6rem;border-radius:1.4rem;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;gap:.1rem;box-shadow:0 .35rem 0 rgba(60,0,20,.35)}
+.dom .de{font-size:2.6rem;line-height:1.1}.dom b{font-size:1.5rem}.dom small{font-size:.95rem;font-weight:700;opacity:.95}
+.chips{margin:.3rem 0}.chip{cursor:pointer}.chip.on{background:var(--rasp);color:#fff}
+.qsrc{font-size:.78rem;font-weight:700;color:#8a5a6a;margin-bottom:.2rem}
+.tblw{overflow-x:auto;margin:.4rem 0}
+.mtbl{border-collapse:collapse;margin:0 auto;background:#fff;font-size:.95rem}
+.mtbl th,.mtbl td{border:.1rem solid #b98a98;padding:.25rem .55rem;text-align:center}
+.mtbl th{background:#ffe3ea;color:#5c0f2e}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.45rem 0;justify-content:center}
+.mtm .t small{min-height:1.2em}
+.hgrid{display:grid;gap:.6rem}
+.mtn-h{margin:0 auto}
+.mt-tm{position:absolute;transform:translate(-50%,-60%);width:2.3rem;height:2.3rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.35rem;border:.15rem solid #fff;box-shadow:0 .2rem .3rem rgba(60,0,20,.45);transition:left .9s ease,top .9s ease;z-index:2}
+.scb{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.4rem;margin:.5rem 0}
+.scb .t{border-radius:1rem;padding:.35rem .5rem;color:#fff;font-weight:800;text-align:center;box-shadow:0 .2rem 0 rgba(60,0,20,.35)}
+.scb .t b{display:block;font-size:1.5rem;line-height:1.1}.scb .t small{display:block;font-weight:700;font-size:.78rem}
+.mopt.show{cursor:default}
+.mopt.pick{outline:.25rem solid #d99a1f}
+.mfb.wait{background:#fff9db;border:.15rem dashed #e0b400;text-align:center;font-weight:800}
+.jin{display:block;width:100%;max-width:18rem;margin:.5rem auto;font:800 2rem 'B';text-align:center;border-radius:1rem;border:.15rem solid var(--pink);padding:.3rem;letter-spacing:.4rem;background:#fff}
+.jin.nm{font-size:1.3rem;letter-spacing:0}
+.chead{position:sticky;top:0;z-index:5;border-radius:1rem;color:#fff;font-weight:800;padding:.4rem .7rem;margin:.3rem 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 .2rem 0 rgba(60,0,20,.35)}
+.bigem{font-size:4rem;line-height:1.1}
+.nav{flex-wrap:wrap}
+@media (min-width:1000px){.doms{grid-template-columns:repeat(3,1fr)}.hgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.hgrid .mtn{max-width:100%}.hgrid .qtext{font-size:1.35rem}.mcode{font-size:5rem}}
+.mhd{color:#fff;text-shadow:0 .12rem 0 rgba(60,0,20,.6);font-size:1.5rem}
+@media (min-width:1000px){.hgrid>div:first-child{position:sticky;top:2.6rem}}
+.dom.side{width:100%;margin-top:.2rem;background:#fff3ea;color:var(--rasp);padding:.6rem}.dom.side b{font-size:1.15rem}
+.hcnt{text-align:center;font:800 1.3rem 'B';color:#fff;text-shadow:0 .1rem 0 rgba(60,0,20,.6);margin:.3rem 0}
+.btn.big2{font-size:1.3rem;padding:.6rem 1.6rem;width:100%}
+/* لوحة المعلمة على البروجكتر: كل شيء في شاشة واحدة */
+@media (min-width:1000px){main:has(.hgrid){max-width:96vw}.hgrid .mtn{max-width:34rem}.hgrid .qbox{max-height:calc(100vh - 7.5rem);overflow:auto}.hgrid .qimg{max-height:36vh;width:auto;max-width:100%;display:block;margin:.3rem auto}.hgrid .mopt{font-size:1.2rem}.hgrid .mfb{font-size:1.15rem}}
+@media (min-width:1000px){.hgrid #os{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.hgrid #os .mopt{margin:0;height:100%}.hgrid .qimg{min-width:min(60%,30rem);object-fit:contain}.hgrid .tblw .mtbl{font-size:1.15rem}}
+@media (min-width:1000px){.hgrid{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}.hgrid .mtn{max-width:100%}.hgrid .qtext{font-size:1.12rem;line-height:1.5}.hgrid .mopt,.hgrid .mfb{font-size:1rem}.hgrid .mopt{padding-top:.3rem;padding-bottom:.3rem}.hgrid .qimg{max-height:30vh;min-width:0}.hgrid .scb{grid-template-columns:1fr 1fr}.hgrid .qbox{padding-top:.4rem;padding-bottom:.4rem}}
+@media (min-width:1000px){.hgrid .hcol,.hgrid .qbox{height:calc(100vh - 8rem);overflow:hidden;max-height:none}.hgrid .qtext{font-size:1.3rem}.hgrid .mopt,.hgrid .mfb{font-size:1.15rem}main:has(.hgrid) .back{margin:.1rem auto}}
+@media (min-width:1000px){.hgrid .qimg{max-height:40vh}}
