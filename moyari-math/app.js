@@ -70,7 +70,7 @@ function nextQ(){
  if(S.pos>=S.n){return finish()}
  var q=S.qs[S.pos];S.cur=q;if(!S.again)S.tries=0;S.again=0;
  var meta='<div class="qmeta">محطة '+num(S.pos+1)+' · '+q.dom+' · تدريب '+num(q.t)+' · سؤال '+num(q.n)+'</div>';
- var h='<div class="qcard yarn paper">'+meta+'<div class="qtext">'+fmt(q.q)+'</div>'+(q.fig?'<img class="qfig" src="'+q.fig+'" alt="رسم السؤال">':'');
+ var h='<div class="qcard yarn paper">'+meta+(q.pre?'<div class="qmeta">'+q.pre+'</div>':'')+'<div class="qtext">'+fmt(q.q)+'</div>'+(q.fig?'<img class="qfig" src="'+q.fig+'" alt="رسم السؤال">':'');
  if(q.wr){h+='<div class="wr"><textarea id="wa" placeholder="اكتبي إجابتكِ هنا (أو في دفترك)"></textarea><div class="row"><button class="btn" id="rv">اكشفي الإجابة</button></div></div>'}
  else{h+='<div class="opts">';var r=rng((S.seed||1)*7+S.pos*13+(S.team||0)+(S.tries||0)*101);S.order=shuffle([0,1,2,3],r);
   S.order.forEach(function(oi,k){h+='<button class="opt" data-o="'+oi+'" style="--c:'+['#c24a6c','#5c9a3c','#7b5ab0','#d98a3d'][k]+';--pl:url(img/plaque_'+PLAQ[k]+'.webp);--tl:url(img/tile_'+PLAQ[k]+'.webp)"><span class="lt">'+pic(LET[k][0],LET[k][1])+'</span>'+(q.of?'<img class="oimg" src="'+q.of[oi]+'" alt="">':'<span>'+fmt(q.o[oi])+'</span>')+'</button>'});h+='</div>'}
