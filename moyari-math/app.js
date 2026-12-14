@@ -71,7 +71,7 @@ function nextQ(){
  if(S.mode!=='local'&&S.pos>=S.n){return finish()}
  var q=S.qs[S.pos];S.cur=q;if(!S.again)S.tries=0;S.again=0;
  var meta='<div class="qmeta">'+(S.mode==='local'?'':'محطة '+num(S.pos+1)+' · ')+q.dom+' · تدريب '+num(q.t)+' · سؤال '+num(q.n)+'</div>';
- var h='<div class="qcard yarn paper">'+meta+(q.pre?'<div class="qmeta">'+q.pre+'</div>':'')+'<div class="qtext">'+fmt(q.q)+'</div>'+(q.fig?'<img class="qfig" src="'+q.fig+'" alt="رسم السؤال">':'');
+ var h='<div class="qcard yarn paper">'+meta+(q.pre?'<div class="qmeta">'+q.pre+'</div>':'')+'<div class="qtop'+(q.fig?' hasfig':'')+'"><div class="qtext'+(q.q.length>150?' xlong':q.q.length>100?' long':'')+'">'+fmt(q.q)+'</div>'+(q.fig?'<img class="qfig" src="'+q.fig+'" alt="رسم السؤال">':'')+'</div>';
  if(q.wr){h+='<div class="wr"><textarea id="wa" placeholder="اكتبي إجابتكِ هنا (أو في دفترك)"></textarea><div class="row"><button class="btn" id="rv">اكشفي الإجابة</button></div></div>'}
  else{h+='<div class="opts">';var r=rng((S.seed||1)*7+S.pos*13+(S.team||0)+(S.tries||0)*101);S.order=shuffle([0,1,2,3],r);
   S.order.forEach(function(oi,k){h+='<button class="opt" data-o="'+oi+'" style="--c:'+['#c24a6c','#5c9a3c','#7b5ab0','#d98a3d'][k]+';--pl:url(img/plaque_'+PLAQ[k]+'.webp);--tl:url(img/tile_'+PLAQ[k]+'.webp)"><span class="lt">'+pic(LET[k][0],LET[k][1])+'</span>'+(q.of?'<img class="oimg" src="'+q.of[oi]+'" alt="">':'<span>'+fmt(q.o[oi])+'</span>')+'</button>'});h+='</div>'}
@@ -134,7 +134,7 @@ function localScreen(){
 }
 function localProg(){
  var T=TEAMS[S.teams[S.turn].idx];
- $('#pg').innerHTML='الدور الآن: <b style="color:'+T.c+';-webkit-text-stroke:0">'+T.e+' '+T.n+'</b>';
+ $('#pg').innerHTML='الدور الآن: <b class="turnpill" style="--c:'+T.c+'">'+T.e+' '+T.n+'</b>';
  $('#tl').innerHTML=S.teams.map(function(t,i){var X=TEAMS[t.idx];return '<div class="tm yarn'+(i===S.turn?' now':'')+'" style="--c:'+X.c+'">'+pic(X.s,X.e)+'<div><div class="nm">'+X.n+'</div><div class="ss">'+num(Math.min(t.pos,S.n))+' من '+num(S.n)+' · ⭐'+num(t.stars)+'</div></div></div>'}).join('');
 }
 function localNext(){
@@ -256,6 +256,7 @@ function guide(){
 }
 
 var gl=document.getElementById('gl');if(gl)gl.onclick=function(e){e.preventDefault();if(S.peer&&S.mode!=='solo'){}guide()};
+try{var seenF={};(window.TMATH||[]).forEach(function(q){if(q.fig&&!seenF[q.fig]){seenF[q.fig]=1;var im=new Image();im.src=q.fig}})}catch(e){}
 if(location.hash==='#guide')guide();else home();
-window.__S=function(){return S};
+window.__S=function(){return S};window.__rq=function(){if(S.mode==='local'){localNext()}};
 })();

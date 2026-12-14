@@ -245,3 +245,10 @@ body{padding-bottom:2.4rem}
 .side .tm.now{transform:none;outline-offset:-.1rem}
 @media (min-aspect-ratio:12/10){.pl .side:has(.teams) .mapwrap{height:calc(100dvh - 15.5rem)}}
 @media (max-aspect-ratio:12/10){.pl .side:has(.teams) .mapwrap{height:28dvh}}
+.turnpill{display:inline-block;background:#fff;color:var(--c);-webkit-text-stroke:0;text-shadow:none;border-radius:1rem;padding:0 .6rem;border:.15rem solid var(--c)}
+@media (min-aspect-ratio:12/10){
+ .qtop.hasfig{display:flex;gap:.8rem;align-items:center}
+ .qtop.hasfig .qtext{flex:1 1 50%;min-width:0}
+ .qtop.hasfig .qfig{flex:0 1 auto;max-width:48%;max-height:calc(100dvh - 26rem);min-height:7rem;margin:0;object-fit:contain}
+}
+@media (min-aspect-ratio:12/10){.qtext.long{font-size:1.1rem}.qtext.xlong{font-size:.98rem;line-height:1.45}.qtop.hasfig .qfig{max-height:calc(100dvh - 24rem)}}
