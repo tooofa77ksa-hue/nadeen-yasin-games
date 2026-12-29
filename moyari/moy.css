@@ -148,3 +148,10 @@ body{padding-bottom:2.1rem}
 @media (min-width:1000px){.hgrid .qimg{max-height:40vh}}
 .sidebox{margin-top:.8rem;padding:.6rem;border-radius:1.4rem;background:rgba(255,243,234,.35);border:.15rem dashed #fff3ea}
 .sidet{text-align:center;color:#fff;font:800 1.15rem 'B';text-shadow:0 .1rem 0 rgba(60,0,20,.6);margin-bottom:.3rem}.sidet.sm{font-size:.85rem;margin:.4rem 0 0;opacity:.95}
+
+/* التذييل الموحد (أمر أم بدر 29 ديسمبر): أسفل كل صفحة في الوسط، والدعاء عريض 17px فأكبر */
+.itq{flex:0 0 auto;width:100%;max-width:38rem;margin:1.2rem auto .6rem;padding:.7rem .8rem;text-align:center;background:#fff9fb;border:.15rem solid #a6244f;border-radius:1.2rem;color:#5c0f2e;font:700 .95rem/1.7 'B',sans-serif;box-shadow:0 .25rem 0 rgba(90,0,30,.3)}
+.itq a{color:#a6244f;font-weight:800;text-decoration:none}.itq-s{color:#a6244f;font-weight:800}
+.itq-d{font-weight:800;font-size:max(17px,1.15rem);margin-top:.15rem}
+body:has(.hgrid) .itq,body:has(.fin) .itq{display:none}
+@media print{.itq{display:none}}

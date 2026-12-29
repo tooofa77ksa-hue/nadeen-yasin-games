@@ -16,7 +16,7 @@ h2{{font-size:14pt;color:#fff;background:{R};border-radius:3mm;padding:1mm 5mm;m
 .c{{display:flex;gap:4mm;align-items:center;border:.6mm solid var(--c);border-radius:4mm;padding:2.5mm 4mm;margin-bottom:2.5mm;text-decoration:none;color:#222;break-inside:avoid}}.c img{{width:21mm;height:21mm;flex:0 0 auto}}
 .t{{font-size:13pt;font-weight:800;color:var(--c)}}.d{{font-size:10.5pt}}.u{{font-size:7.5pt;color:#666;direction:ltr;text-align:right;font-family:monospace}}
 ol{{margin:1mm 0;padding-inline-start:6mm}}li{{margin-bottom:.8mm}}.bx{{border:.5mm dashed #999;border-radius:4mm;padding:2.5mm 5mm;margin-bottom:2.5mm;break-inside:avoid}}.bx b{{color:#5c0f2e}}
-.two{{display:grid;grid-template-columns:1fr 1fr;gap:0 3mm}}.ft{{text-align:center;font-size:8.5pt;color:#888;margin-top:3mm}}.pb{{page-break-before:always}}
+.two{{display:grid;grid-template-columns:1fr 1fr;gap:0 3mm}}.ft{{text-align:center;font-size:9.5pt;color:#555;margin-top:3mm;break-inside:avoid}}.ft b{{display:block;font-size:13pt;font-weight:800;color:#5c0f2e}}.pb{{page-break-before:always}}
 </style></head><body>
 <div class="hd"><h1>دليل ملفات وموقع «المعياري علوم»</h1><div>النماذج التدريبية TIMSS 2027 · علوم الصف الرابع الابتدائي</div><div>معلمة المادة: <b>حنان العمري</b></div></div>
 <div class="bx">في هذه الورقة <b>كل الروابط</b>: موقع اللعب، وملفات الأسئلة للطباعة. اضغطي على أي بطاقة لفتحها، أو صوّري الرمز المربّع بكاميرا الجوال. الأسئلة في الملفات <b>مقصوصة من ملف الوزارة كما هي</b> (النص والصور والإجابات)، ومرتبة في ثلاثة مجالات: الفيزياء، والأحياء، وعلم الأرض.</div>
@@ -26,7 +26,7 @@ ol{{margin:1mm 0;padding-inline-start:6mm}}li{{margin-bottom:.8mm}}.bx{{border:.
 <div class="bx"><b>لعب المجموعات:</b><ol><li>المعلمة: «لعب مجموعات» ثم «أنا المعلمة»، فيظهر كود من 4 أرقام.</li><li>تختار مجال اليوم وعدد المجموعات وعدد الأسئلة.</li><li>كل طالبة من جهازها: «لعب مجموعات» ثم «أنا طالبة»، وتكتب الكود واسمها.</li><li>المعلمة: «ابدئي اللعب»، وبعد كل سؤال «اكشفي الإجابة» ثم «السؤال التالي».</li></ol></div></div>
 <div class="bx">في لعب المجموعات: تتوزّع البنات تلقائيًا على المجموعات، والسرعة تُحسب، ولا يُعرض اسم من أخطأت (يظهر عدد من أصبن في كل مجموعة فقط). كل الأجهزة تحتاج إلى إنترنت.</div>
 <h2>ثانيًا: ملف كل مجال (للطباعة أو العرض)</h2>
-{card(P,'⚡','الفيزياء — بالإجابات','40 سؤالًا (اختيار ومقالي) مع الإجابة بالأحمر كما في ملف الإجابات. 7 صفحات.','docs/moyari/sci_phys_answers.pdf')}
+{card(P,'⚡','الفيزياء — بالإجابات','40 سؤالًا (اختيار ومقالي) مع الإجابة بالأحمر كما في ملف الإجابات. 8 صفحات.','docs/moyari/sci_phys_answers.pdf')}
 {card(P,'⚡','الفيزياء — بلا إجابات','نفس الأسئلة الـ40 بلا إجابات، للطالبات. 8 صفحات.','docs/moyari/sci_phys_questions.pdf')}
 <div class="pb"></div>
 {card(B,'🌱','الأحياء — بالإجابات','52 سؤالًا (اختيار ومقالي) مع الإجابة بالأحمر. 10 صفحات.','docs/moyari/sci_bio_answers.pdf')}
@@ -34,10 +34,10 @@ ol{{margin:1mm 0;padding-inline-start:6mm}}li{{margin-bottom:.8mm}}.bx{{border:.
 {card(E,'🌍','علم الأرض — بالإجابات','22 سؤالًا (اختيار ومقالي) مع الإجابة بالأحمر. 5 صفحات.','docs/moyari/sci_earth_answers.pdf')}
 {card(E,'🌍','علم الأرض — بلا إجابات','نفس الأسئلة الـ22 بلا إجابات، للطالبات. 5 صفحات.','docs/moyari/sci_earth_questions.pdf')}
 <h2>ثالثًا: الملف الجامع (المجالات الثلاثة في ملف واحد)</h2>
-{card(R,'📕','كل الأسئلة — بالإجابات','114 سؤالًا من النماذج التدريبية الأحد عشر، مرتبة: الفيزياء ثم الأحياء ثم علم الأرض. 23 صفحة.','docs/moyari/sci_tr_teacher_answers.pdf')}
+{card(R,'📕','كل الأسئلة — بالإجابات','114 سؤالًا من النماذج التدريبية الأحد عشر، مرتبة: الفيزياء ثم الأحياء ثم علم الأرض. 24 صفحة.','docs/moyari/sci_tr_teacher_answers.pdf')}
 {card(R,'📗','كل الأسئلة — بلا إجابات','نفس الأسئلة الـ114 بالترتيب نفسه، بلا إجابات. 24 صفحة.','docs/moyari/sci_tr_questions.pdf')}
 <div class="bx"><b>ملاحظات:</b> فوق كل سؤال في الملفات سطر صغير فيه رقم النموذج والسؤال والصفحة في ملف الوزارة. أسئلة الاختيار وُزّعت على المجالات حسب سطر «المجال» في ملف الإجابات، والأسئلة المقالية حسب نموذجها. في الموقع: الأسئلة المقالية غير موجودة (اختيار من متعدد فقط)، والشرح الذي يظهر عند الخطأ من صياغة المُعِدّة وليس من ملف الوزارة.</div>
-<div class="ft">إعداد: عواطف الجهني · جهد شخصي لوجه الله · اللهم تقبّله منا واجعله نافعاً</div>
+<div class="ft">إعداد: عواطف الجهني · متجر إتقان · وثيقة العمل الحر<br>للطلبات والتواصل (واتساب): 0580908077<br>بالنيّة نبدأ… وبالإتقان نُسلّم<b>لا تنسوني من دعوة بظهر الغيب لي ولوالديّ ولأولادي 🤲</b></div>
 </body></html>'''
 open('/tmp/claude-0/s/965671451012/scratchpad/guide.html','w',encoding='utf8').write(html)
 js="const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file:///tmp/claude-0/s/965671451012/scratchpad/guide.html');await p.evaluate(()=>document.fonts.ready);await p.pdf({path:'"+ROOT+"/docs/moyari/guide.pdf',format:'A4',printBackground:true,preferCSSPageSize:true});await b.close()})()"
